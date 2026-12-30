@@ -16,6 +16,6 @@ Yiğit Özmut, Atay Aktürk and Seyid Berat Ergün. Supervisor: Ayşenur Birtür
 
 ## Project page
 
-https://perdrobe2026-commits.github.io/
+https://perdrobe.github.io/
 
 This repository contains the initial project page and proposal documents. Application development and evaluation are planned work. The page uses plain HTML and CSS, with no build step. GitHub Pages publishes `main` from the repository root. Replace the PDF and DOCX together when the proposal changes.
