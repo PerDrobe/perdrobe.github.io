@@ -1,14 +1,16 @@
 # PerDrobe
 
-Project information and proposal documents for TED University, Department of Computer Engineering, CMPE 491–492 (2026–2027).
+Project information and reports for TED University, Department of Computer Engineering, CMPE 491–492 (2026–2027).
 
-We plan to develop a clothing recommendation system that considers the user’s wardrobe, style preferences and interaction signals. The project is currently at the proposal stage.
+We plan to develop a clothing recommendation system that considers the user’s wardrobe, style preferences and interaction signals. The project is currently at the high-level design stage.
 
 ## Documents
 
-- [Project Proposal (PDF)](PerDrobe_CMPE491_Project_Proposal.pdf)
-- [Project Specifications (PDF)](PerDrobe_Project_Specifications.pdf)
-- [Editable proposal (DOCX)](PerDrobe_CMPE491_Project_Proposal.docx)
+- [Project Proposal (PDF)](https://perdrobe.github.io/PerDrobe_CMPE491_Project_Proposal.pdf?v=20261230) · 16 October 2026
+- [Project Specifications (PDF)](https://perdrobe.github.io/PerDrobe_Project_Specifications.pdf?v=20261230) · 23 October 2026 · Revised edition
+- [Project Analysis Report (PDF)](https://perdrobe.github.io/PerDrobe_Project_Analysis_Report.pdf?v=20261230) · 27 November 2026
+- [High-Level Design Report (PDF)](https://perdrobe.github.io/PerDrobe_High_Level_Design_Report.pdf?v=20261230) · 31 December 2026
+- [TODO / Backlog (PDF)](https://perdrobe.github.io/PerDrobe_Backlog.pdf?v=20261230) · 31 December 2026
 
 ## Team
 
@@ -18,4 +20,4 @@ Yiğit Özmut, Atay Aktürk and Seyid Berat Ergün. Supervisor: Ayşenur Birtür
 
 https://perdrobe.github.io/
 
-This repository contains the initial project page and proposal documents. Application development and evaluation are planned work. The page uses plain HTML and CSS, with no build step. GitHub Pages publishes `main` from the repository root. Replace the PDF and DOCX together when the proposal changes.
+This repository contains the project page and reports. Application development and evaluation are planned work. The page uses plain HTML and CSS, with no build step. GitHub Pages publishes `main` from the repository root. Replace the PDF and DOCX together when the proposal changes.
