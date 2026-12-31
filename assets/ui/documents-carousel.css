@@ -1,0 +1,176 @@
+.docs__carousel {
+  inline-size: 100%;
+  max-inline-size: 92rem;
+  margin-inline: auto;
+}
+
+#documents .docs__head {
+  margin-block-end: var(--s-4);
+}
+
+.docs__controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.docs__step {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 var(--s-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.25rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.docs__controls .docs__status {
+  margin: 0;
+  min-inline-size: 3.2ch;
+  text-align: center;
+  font: 500 0.9375rem/1.2 var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.docs__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs__list > li {
+  min-inline-size: 0;
+}
+
+.docs__card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.docs__card:focus-visible,
+.docs__step:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.docs__preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 761 / 1075;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;
+  background: var(--bg);
+}
+
+.docs__preview img:not([hidden]) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+}
+
+.docs__preview:not(:has(img:not([hidden])))::before {
+  content: "";
+  inline-size: 3.5rem;
+  block-size: 4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--doc-icon, url("../icons/demo/ui-file-text.svg")) center / 2.5rem no-repeat var(--bg);
+}
+
+.docs__list [data-file-type="pdf"] { --doc-icon: url("../icons/pdf.svg"); }
+.docs__list [data-file-type="docx"] { --doc-icon: url("../icons/docx.svg"); }
+
+.docs__details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  justify-content: center;
+  gap: 0.25rem clamp(0.3125rem, 0.69vw, 0.625rem);
+  padding: clamp(0.625rem, 1vw, 1rem);
+  text-align: center;
+}
+
+.docs__title {
+  font-size: clamp(1.125rem, 1.5vw, 1.625rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.docs__metadata {
+  display: contents;
+}
+
+.docs__metadata > * {
+  color: var(--muted);
+  font-size: clamp(0.9375rem, 1vw, 1.125rem);
+}
+
+.docs__carousel[data-orbit] .docs__list {
+  grid-template-columns: minmax(0, min(29%, max(16rem, 39svh), 28rem));
+  justify-content: center;
+  padding-block: 0.75rem calc(0.75rem + var(--orbit-height, 0px));
+  gap: 0;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.docs__carousel[data-dragging] .docs__list,
+.docs__carousel[data-dragging] .docs__card {
+  cursor: grabbing;
+}
+
+.docs__carousel[data-orbit] .docs__list > li {
+  grid-area: 1 / 1;
+  transform-origin: 50% 0;
+}
+
+.docs__carousel[data-orbit] [data-current] .docs__card {
+  border-color: var(--ink);
+  box-shadow: 0 12px 26px -20px rgb(22 21 20 / 45%);
+}
+
+@media (max-width: 699px) {
+  .docs__carousel[data-orbit] .docs__list {
+    grid-template-columns: minmax(0, min(56%, 18rem));
+  }
+  .docs__carousel[data-orbit] .docs__title { font-size: 1rem; }
+  .docs__carousel[data-orbit] .docs__metadata > * { font-size: 0.8125rem; }
+}
+
+@media (max-width: 699px) {
+  .docs__carousel[data-orbit] .docs__details {
+    flex-direction: column;
+    align-items: center;
+    padding: 0.625rem 0.25rem;
+  }
+}
+.docs__carousel[data-orbit] .docs__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+@media (hover: hover) {
+  .docs__step:hover { background: var(--card); }
+  .docs__card:hover { border-color: var(--ink); }
+}
