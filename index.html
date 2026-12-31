@@ -1,15 +1,1082 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="PerDrobe project information and documents. TED University CMPE 491–492."><title>PerDrobe — Project Documents</title><link rel="stylesheet" href="styles.css"><link rel="icon" type="image/png" href="perdrobe-logo.png"></head>
-<body><main>
-<header><p class="institution">TED University · Computer Engineering</p><h1 style="display:flex;align-items:center;gap:10px"><img src="perdrobe-logo.png" width="34" height="38" alt="">PerDrobe</h1><p class="course">CMPE 491–492 · 2026–2027</p></header>
-<p>PerDrobe is a CMPE 491–492 capstone project. We plan to develop a clothing recommendation system that considers the user’s wardrobe, style preferences and interaction signals. The project is currently at the high-level design stage.</p>
-<section aria-labelledby="documents"><h2 id="documents">Documents</h2><ul class="documents">
-<li><a href="PerDrobe_CMPE491_Project_Proposal.pdf?v=20261231">Project Proposal <span>PDF</span></a><small>16 October 2026 · Revised 30 December 2026</small></li>
-<li><a href="PerDrobe_Project_Specifications.pdf?v=20261231-3">Project Specifications <span>PDF</span></a><small>23 October 2026 · Revised 30 December 2026</small></li>
-<li><a href="PerDrobe_Project_Analysis_Report.pdf?v=20261231-2">Project Analysis Report <span>PDF</span></a><small>27 November 2026 · Revised 30 December 2026</small></li>
-<li><a href="PerDrobe_High_Level_Design_Report.pdf?v=20261231-2">High-Level Design Report <span>PDF</span></a><small>31 December 2026</small></li>
-<li><a href="PerDrobe_Backlog.pdf?v=20261231-2">TODO / Backlog <span>PDF</span></a><small>31 December 2026</small></li>
-</ul></section>
-<section aria-labelledby="team"><h2 id="team">Project team</h2><p>Yiğit Özmut · Atay Aktürk · Seyid Berat Ergün</p><p><strong>Supervisor:</strong> Ayşenur Birtürk<br><strong>Jury:</strong> Mehmet Evren Coşkun · Eren Ulu</p></section>
-<footer><a href="https://github.com/PerDrobe">GitHub profile</a></footer>
-</main></body></html>
+<!-- PerDrobe — CMPE 491–492 capstone project site (TED University Computer Engineering).
+     type: software (an app project site). Page plan:
+       opening and app preview (one scroll scene from the hero photo through each feature) ·
+       documents · frequently asked questions · project team · compact project footer.
+     deal (sections.md section 2), re-dealt where the brief fixes the part:
+       hero split (brief fixes title+summary left, phone photo right; dealt collage/product need
+         UI-window/stage material the hero does not use) · palette brand (the client's own colours:
+         warm white from the hero photo background, near-black ink from the app UI; the dealt dark
+         palettes clash with the white-background photo) · Grand Hotel wordmarks, Courgette headings and Instrument Serif
+         text · nav-centre (re-dealt: nav-mega's
+         panel has no content, the brief fixes three plain links) · footer-dark ·
+         rhythm space · buttons tonal · PerDrobe monogram.
+     moment: the opening scroll sequence (the team's app-introduction flow), built
+       with the animate skill; no kit moment dealt. -->
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PerDrobe — Your Digital Wardrobe &amp; AI Stylist</title>
+<meta name="description" content="Discover outfit ideas from clothes you already own. PerDrobe is a digital wardrobe and AI styling app being developed at TED University.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PerDrobe — Your Digital Wardrobe &amp; AI Stylist">
+<meta property="og:description" content="Discover outfit ideas from clothes you already own. PerDrobe is a digital wardrobe and AI styling app being developed at TED University.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://[the team's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courgette&amp;family=Grand+Hotel&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ui/documents-carousel.css?v=full-ring-3">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f1eee8; --p-ink: #161514; --p-muted: #67635d;
+  --p-accent: #161514; --p-accent-ink: #fbfaf7; --p-action: #161514; --p-action-ink: #fbfaf7;
+  --p-inv-bg: #161514; --p-inv-surface: #232221; --p-inv-ink: #fbfaf7; --p-inv-muted: #9b9a97;
+  --p-inv-accent: #fbfaf7; --p-inv-accent-ink: #161514; --p-inv-action: #fbfaf7; --p-inv-action-ink: #161514;
+  --font-wordmark: "Grand Hotel", "Instrument Serif", "Times New Roman", Georgia, serif;
+  --font-display: "Courgette", "Instrument Serif", "Times New Roman", Georgia, serif;
+  --font-text: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --font-mono: var(--font-text);
+  --nav: clamp(48px, 6.5vw, 62px);
+  --display-weight: 400;
+  --display-tracking: 0;
+  --display-tracking-xl: 0;
+  --ly-scale: 1.12;
+}
+</style>
+<style>
+/* ---- page CSS: the brief's blend + the app preview scene + list details ---- */
+
+/* The photo and the first app screen also work as a normal, static introduction. */
+.opening {
+  position: relative; overflow: clip;
+  --opening-travel: clamp(440px, 79svh, 740px);
+  --feature-top: calc(var(--nav) + 26px);
+  --feature-bottom: 22px;
+}
+.opening__hero { padding: calc(var(--nav) + 36px) 0 var(--s-7); min-height: 100svh; }
+.opening__hero .hero__grid { grid-template-rows: auto; }
+.opening__hero .hero__text { padding-top: var(--s-5); }
+.opening__photo { align-self: start; width: min(100%, 590px, 69svh); aspect-ratio: 1400 / 1425; }
+.opening__shot {
+  position: relative; width: 100%; height: 100%;
+  mask-image: linear-gradient(to right, transparent, #000 6% 94%, transparent), linear-gradient(to bottom, transparent, #000 5% 88%, transparent);
+  mask-composite: intersect;
+}
+.opening__shot picture, .opening__shot img { display: block; width: 100%; height: 100%; }
+/* Keep the home-screen artwork from the original photo, inside the new graphite frame. */
+.opening__shot .opening__screen-art {
+  position: absolute; inset: 0;
+  clip-path: polygon(57.9% 19.7%, 80.2% 17.7%, 75.7% 34%, 72.7% 45.3%, 71.3% 47%, 70.6% 49.5%,
+    69.5% 55%, 67.8% 57.4%, 46.5% 58.2%, 51.3% 41%, 55.6% 26.9%);
+}
+.opening__anchor { scroll-margin-top: var(--nav); }
+.opening__anchor:focus { outline: none; }
+.opening__preview { padding: var(--s-8) 0; }
+.opening__preview .section-head { margin-bottom: var(--s-5); }
+.opening__preview .preview__phone { width: min(100%, 292px); justify-self: center; }
+.preview__device {
+  --frame-image: url("assets/img/iphone-16-pro-white-titanium.avif");
+  --screen-inline-inset: 3.8%;
+  --screen-block-inset: 1.6%;
+  position: relative; width: 100%; aspect-ratio: 338 / 711;
+  overflow: hidden; border-radius: 19.4% / 9.25%;
+  background: var(--frame-image) center / 218.935% 104.079% no-repeat #161719;
+}
+.preview__device::before {
+  content: ""; position: absolute; inset: 1.35% 2.6%;
+  border-radius: 17.3% / 7.9%; background: #080808;
+}
+.preview__device > img {
+  position: absolute; inset: var(--screen-block-inset) var(--screen-inline-inset);
+  width: calc(100% - 2 * var(--screen-inline-inset));
+  height: calc(100% - 2 * var(--screen-block-inset));
+  /* Align the original 34px status bar with the camera, keeping the 390:844 screen intact. */
+  box-sizing: border-box; padding-top: 3.6%;
+  border-radius: 17.3% / 7.9%; object-fit: contain; background: #fff;
+}
+.preview__device > .welcome-screen {
+  /* Extend only the photo's empty top edge into the camera clearance. */
+  background: url("assets/img/app-welcome.png") center top / 100% 300% no-repeat;
+}
+.preview__device > img:not(:first-child) { visibility: hidden; }
+.preview__device::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  top: 3.3%; left: 50%; transform: translateX(-50%);
+  width: 29.59%; aspect-ratio: 100 / 30; border-radius: 999px;
+  background: var(--frame-image) center 5.35% / 740% auto no-repeat #0a0a0c;
+}
+.opening:not(.is-scrubbing) .app-features > li + li { margin-top: var(--s-8); }
+
+/* Only the opening is sticky. The same phone travels over the feature rows in normal flow. */
+.is-scrubbing .opening__pin { position: relative; z-index: 1; min-height: calc(100svh + var(--opening-travel)); }
+.is-scrubbing .opening__stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr); }
+.is-scrubbing .opening__stage > section { grid-area: 1 / 1; min-height: 0; }
+.is-scrubbing .opening__anchor { position: absolute; inset: var(--opening-travel) 0 auto; scroll-margin-top: 0; }
+.is-scrubbing .opening__preview { padding: var(--feature-top) 0 var(--feature-bottom); position: relative; z-index: 1; pointer-events: none; }
+.is-scrubbing .opening__preview > .wrap { height: 100%; }
+.is-scrubbing .opening__preview .app-features { height: 100%; }
+.is-scrubbing .opening__preview .app-row { height: 100%; align-items: end; }
+.is-scrubbing .preview__copy { align-self: center; visibility: hidden; }
+.is-scrubbing .preview__device { transform-origin: 0 0; }
+.feature-flow > li {
+  min-height: 100svh; padding: var(--feature-top) 0 var(--feature-bottom);
+  align-items: center;
+}
+.feature-flow > li .preview__phone { display: none; }
+@media (min-width: 880px) {
+  .opening__hero .hero__grid { display: grid; }
+  .opening__hero .hero__text { grid-column: 1 / span 5; }
+  .opening__photo { grid-column: 7 / -1; }
+  .opening__preview .app-row, .feature-flow > li {
+    grid-template-columns: [copy] minmax(0, 1fr) [phone] calc(var(--feature-phone-width) + var(--feature-phone-inset));
+    column-gap: 0;
+  }
+  :is(.app-features > li:nth-child(even), .feature-flow > li:nth-child(odd)) {
+    grid-template-columns: [phone] calc(var(--feature-phone-width) + var(--feature-phone-inset)) [copy] minmax(0, 1fr);
+  }
+  .opening__preview .preview__copy, .feature-flow .preview__copy {
+    grid-column: copy; grid-row: 1; justify-self: center; text-align: center;
+    max-width: 100%; padding-inline: clamp(16px, 2.7vw, 60px);
+  }
+  .opening__preview .app-cap, .feature-flow .app-cap { justify-items: center; }
+  .opening__preview .preview__phone { grid-column: phone; grid-row: 1; justify-self: start; }
+  .app-features > li:nth-child(even) .preview__phone { justify-self: end; }
+}
+@media (width < 880px) {
+  .opening__hero { padding-top: calc(var(--nav) + 22px); }
+  .opening__hero .hero__grid { display: grid; gap: var(--s-3); }
+  .opening__hero .hero__text { display: contents; }
+  .opening__hero .hero__heading, .opening__hero .hero__details { grid-column: 1 / -1; }
+  .opening__hero .hero__heading { grid-row: 1; }
+  .opening__hero .hero__details { grid-row: 3; }
+  .opening__hero .hero__heading > * + * { margin-top: var(--s-3); }
+  .opening__hero h1 { font-size: clamp(40px, 10.6vw, 57px); }
+  .opening__hero .hero__lead { font-size: 19px; }
+  .opening__photo {
+    grid-row: 2; justify-self: center; margin-inline-end: 24%;
+    width: min(112%, 388px, 42svh, max(220px, calc(100svh - 522px)));
+  }
+  .opening__preview .app-row { grid-template-rows: auto 1fr; }
+  .is-scrubbing .opening__preview .app-row { align-items: start; }
+  .is-scrubbing .preview__copy { align-self: start; }
+  .is-scrubbing .preview__phone { align-self: end; width: min(100%, 238px, calc((100svh - 270px) * 0.47)); margin-inline-start: 30px; }
+  .feature-flow > li { align-items: start; }
+}
+@media (width < 880px) and (max-height: 740px) {
+  .opening__hero { padding-top: calc(var(--nav) + 16px); }
+  .opening__hero .hero__grid { gap: var(--s-2); }
+  .opening__photo { width: min(100%, 260px, 32svh); }
+  .opening__hero .hero__lead { font-size: 18px; }
+  .is-scrubbing .preview__phone { width: min(100%, 238px, calc((100svh - 292px) * 0.47)); }
+}
+@media (max-width: 359px) and (max-height: 680px) {
+  .opening__hero { padding-top: calc(var(--nav) + 12px); }
+  .opening__hero .hero__lead { font-size: 17px; }
+  .opening__photo { width: min(100%, 160px); }
+}
+
+.hero__tagline { font: 400 clamp(24px, 1.6vw + 14px, 30px)/1.25 var(--font-text); color: var(--ink); }
+.opening__hero .hero__lead { max-width: 55ch; line-height: 1.55; }
+.hero__heading > * + * { margin-top: var(--s-5); }
+
+/* The supplied monogram has white margins. Trim only the displayed canvas. */
+.brand-mark {
+  position: relative; display: block; overflow: hidden; flex: none;
+  height: clamp(46px, 5.2vw, 68px); aspect-ratio: 1.12;
+}
+.nav__logo .brand-mark img {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 178%; height: auto; max-width: none;
+}
+.nav .nav__logo { min-width: 44px; min-height: 44px; }
+.nav .brand-mark { height: min(calc(var(--nav) - 14px), clamp(33px, 3.8vw, 50px)); }
+.nav { border-bottom: 0; background: transparent; }
+/* Sample the page independently of the header's foreground and white cover. */
+.nav-glass {
+  position: fixed; inset: 0 0 auto; z-index: 49; height: var(--nav); pointer-events: none;
+  visibility: hidden; background: rgb(242 242 242 / 94%);
+}
+.nav-glass[data-scrolled] { visibility: visible; }
+.nav-glass:has(+ .nav.is-open) { visibility: hidden; }
+.nav::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: #fff; opacity: var(--nav-cover, 1);
+}
+.nav.is-open::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .nav-glass {
+      background: rgb(232 232 232 / 57%);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+  }
+}
+.nav .nav__link { min-height: 44px; font-size: clamp(18.5px, 1.25vw - 1.5px, 26.5px); font-weight: 400; line-height: 1.25; }
+.nav.is-open .nav__link { font-size: 21.5px; }
+@media (min-width: 1024px) { .nav .nav__links { column-gap: var(--s-2); } }
+.btn { font-family: var(--font-text); font-size: max(18px, var(--t-body)); line-height: 1.2; }
+
+/* The screens: each in its own framed figure with a short line beside it (text left, screen
+   right), reading in order down the page. */
+.app-row { position: relative; align-items: start; }
+.app-cap { display: grid; gap: var(--s-4); align-content: start; }
+.app-cap h3 { margin: 0; font: 400 26px/1.25 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); }
+.app-cap p { margin: 0; font-size: max(20px, var(--t-lead)); line-height: 1.5; color: var(--ink); max-width: 39ch; }
+.app-cap small { font-size: var(--t-small); color: var(--muted); }
+.app-shot { margin: 0; display: grid; justify-items: center; }
+.app-features > li + li .app-cap h3, .feature-flow .app-cap h3 { font-size: var(--t-h2); line-height: 1.1; }
+@media (max-width: 639px) {
+  .app-row { gap: var(--s-5); }
+}
+
+main > #faq {
+  height: auto; min-height: 0;
+  padding-block: calc(var(--nav) + 32px) clamp(32px, 5vw, 96px);
+}
+#faq > .wrap {
+  display: grid; height: auto; align-items: start;
+  grid-template-columns: 2fr 3fr; gap: 6%;
+}
+#faq h2 {
+  margin: 0; font: 400 clamp(48px, 5vw, 100px)/1.08 var(--font-display);
+  text-wrap: balance;
+}
+#faq details { border-bottom: 1px solid var(--line-strong); }
+#faq details:first-child { border-top: 1px solid var(--line-strong); }
+#faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: clamp(20px, 1.8vw, 36px) 2px;
+  font: 400 clamp(23px, 2vw, 42px)/1.24 var(--font-text);
+  cursor: pointer; list-style: none; scroll-margin-top: calc(var(--nav) + 12px);
+}
+#faq summary::-webkit-details-marker { display: none; }
+#faq summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+#faq summary span {
+  flex: none; width: .75em; height: .75em; display: grid; place-items: center;
+}
+#faq summary span::before, #faq summary span::after {
+  content: ""; grid-area: 1 / 1; background: currentColor; width: 100%; height: 1.5px;
+}
+#faq summary span::after { transform: rotate(90deg); }
+#faq details[open] summary span::after { transform: rotate(0deg); }
+#faq p {
+  margin: 0; min-height: 0; overflow: hidden; max-width: 58ch;
+  color: #505050; font: 400 clamp(19px, 1.45vw, 30px)/1.5 var(--font-text);
+}
+#faq p::after { content: ""; display: block; height: 1.15em; }
+@media (max-width: 879px) {
+  #faq > .wrap { grid-template-columns: 1fr; gap: 32px; }
+  #faq h2 { font-size: clamp(40px, 9vw, 60px); }
+}
+@media (hover:hover) and (pointer:fine) {
+  #faq summary:hover { color: #555; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #faq summary:not(:focus-visible) span::after { transition: transform var(--dur) var(--ease); }
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    #faq details::details-content {
+      display: grid; grid-template-rows: 0fr; opacity: 0;
+    }
+    #faq details[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+    #faq details:not(:has(summary:focus-visible))::details-content {
+      transition: grid-template-rows 200ms var(--ease), opacity 200ms var(--ease),
+        content-visibility 200ms allow-discrete;
+    }
+  }
+}
+
+.team-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px,1.5vw,32px); }
+.profile {
+  scroll-margin-top: calc(var(--nav) + 12px);
+  position: relative; display: flex; align-items: center; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-lg); text-decoration: none;
+  overflow-wrap: anywhere; transition: border-color var(--dur) ease;
+}
+.profile::after {
+  content: ""; position: absolute; top: 18px; right: 18px; width: 16px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4'%3E%3Cpath d='M2 14 14 2M3 2h11v11'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.student { flex-direction: column; justify-content: center; padding: clamp(32px,3vw,68px) 24px; text-align: center; background: #f7f7f7; }
+.monogram { font: 400 clamp(56px,5.3vw,108px)/1.15 var(--font-display); margin-bottom: 20px; }
+.team__name { font: 400 26px/1.2 var(--font-text); }
+.handle, .faculty-role { color: var(--muted); font: 400 clamp(17px,1.2vw,24px)/1.4 var(--font-text); }
+.handle { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.faculty-heading { font: 400 clamp(32px,2.7vw,54px)/1.2 var(--font-display); margin: clamp(36px,5vh,72px) 0 20px; }
+.faculty { padding: clamp(18px,1.5vw,36px) 42px clamp(18px,1.5vw,36px) clamp(20px,2vw,40px); font: 400 clamp(22px,1.8vw,38px)/1.2 var(--font-text); }
+.faculty-role { display: block; margin-bottom: 3px; }
+.profile:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover:hover) and (pointer:fine) {
+  .profile:hover { border-color: var(--ink); }
+  .profile:hover::after { transform: translate(2px,-2px); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .profile::after { transition: transform 180ms var(--ease); }
+  .profile:active { transform: scale(.98); }
+}
+@media (max-width: 879px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .student { display: grid; grid-template-columns: 56px 1fr; text-align: left; padding: 20px 38px 20px 14px; column-gap: 14px; }
+  .monogram { margin: 0; grid-row: span 2; font-size: 38px; text-align: center; }
+  .handle { margin-top: 3px; }
+  .profile::after { right: 14px; top: 14px; width: 14px; height: 14px; }
+}
+@media (max-width: 639px) { main > #documents { height: auto; min-height: 0; } }
+.rows__num { display: inline-block; margin-right: var(--s-4); font: 400 13px/1 var(--font-mono); color: var(--muted); }
+
+.site-end {
+  background: #111; color: #fff;
+  padding: clamp(42px, 5vw, 96px) 0 calc(24px + env(safe-area-inset-bottom));
+}
+.site-end__main, .site-end__base, .site-end__links, .site-end a {
+  display: flex; align-items: center;
+}
+.site-end__main, .site-end__base { justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+#hero-h { font-family: var(--font-wordmark); }
+.site-end__wordmark { font: 400 clamp(64px, 7.5vw, 148px)/1 var(--font-wordmark); margin: 0; }
+.site-end__course { color: #d4d4d4; font: 400 clamp(20px, 1.7vw, 34px)/1.35 var(--font-text); margin: 12px 0 0; }
+.site-end__links { gap: clamp(20px, 2.5vw, 48px); }
+.site-end a { min-height: 44px; gap: 10px; color: inherit; text-decoration: none; }
+.site-end a:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+.site-end__project {
+  border: 1px solid #737373; border-radius: 999px; padding: 12px 24px;
+  font: 400 clamp(20px, 1.6vw, 30px)/1.25 var(--font-text);
+}
+.site-end__project img { filter: invert(1); }
+.site-end__base {
+  margin-top: clamp(40px, 5vw, 100px); padding-top: 18px; border-top: 1px solid #404040;
+  color: #ddd; font: 400 clamp(18px, 1.3vw, 25px)/1.35 var(--font-text);
+}
+@media (hover:hover) and (pointer:fine) {
+  .site-end__project:hover { border-color: white; background: #252525; }
+  .site-end__base a:hover { color: white; text-decoration: underline; text-underline-offset: 5px; }
+}
+@media (max-width: 639px) {
+  .site-end__base { flex-direction: column-reverse; align-items: stretch; gap: 18px; }
+  .site-end__links { justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .site-end__links a { gap: 4px; }
+}
+
+/* The larger stages share one fluid grid and retain the phone's native screen width. */
+@media (min-width: 880px) {
+  :root {
+    --container: 2240px;
+    --gut: clamp(44px, 4.5vw, 144px);
+    --gutter: clamp(16px, 1.55vw, 36px);
+    --nav: clamp(60px, 4.25vw, 78px);
+    --t-small: clamp(14px, 1vw, 21px);
+    --t-body: clamp(16px, 1.12vw, 26px);
+    --t-lead: clamp(19px, 1.52vw, 34px);
+    --t-h2: clamp(38px, 3.45vw, 86px);
+    --t-card: clamp(18px, 1.4vw, 30px);
+  }
+
+  .opening {
+    --feature-top: calc(var(--nav) + clamp(26px, 4svh, 59px));
+    --feature-bottom: clamp(34px, 5.1svh, 74px);
+    --phone-max-width: 403px;
+    --feature-phone-width: min(var(--phone-max-width), 36vw);
+    --feature-phone-inset: clamp(60px, 10.4vw - 11px, 272px);
+    --opening-travel: clamp(440px, 79svh, 1100px);
+  }
+  .opening.is-scrubbing {
+    --feature-phone-width: min(var(--phone-max-width), calc((100svh - var(--nav) - clamp(132px, 17svh, 218px)) * .47));
+  }
+  .opening__hero {
+    padding: calc(var(--nav) + clamp(15px, 2.8svh, 40px)) 0 clamp(20px, 3.4svh, 52px);
+  }
+  .opening__hero .hero__text { align-self: center; padding-top: 0; }
+  .opening__hero h1 { font-size: min(clamp(54px, 7vw, 160px), 15svh); }
+  .opening__hero .hero__tagline { font-size: min(clamp(25px, 2.75vw, 64px), 6.5svh); }
+  .opening__hero .hero__lead { font-size: min(clamp(20px, 1.63vw, 36px), 3.1svh); }
+  .opening__hero .hero__heading > * + *,
+  .opening__hero .hero__text > * + * { margin-top: clamp(12px, 2.2svh, 34px); }
+  .opening__photo {
+    grid-column: 6 / -1; justify-self: end;
+    width: min(106%, calc(84svh + 4vw), 1150px); margin-top: -2.7svh;
+  }
+  .opening__preview .preview__phone { width: var(--feature-phone-width); }
+  .is-scrubbing .preview__phone {
+    margin-block-end: clamp(0px, (100svh - 1110px) * .36, 132px);
+  }
+  .app-features > li:first-child .app-cap h3 { font-size: clamp(26px, 2.4vw, 54px); }
+  main > #documents, main > #team {
+    height: auto; min-height: min(100svh, 1120px);
+    --padt: clamp(92px, 11svh, 160px);
+    --padb: clamp(46px, 7svh, 106px);
+  }
+  .team__name { font-size: clamp(28px, 2.35vw, 54px); }
+}
+
+@media (640px <= width < 880px) and (min-height: 840px) {
+  .opening__hero h1 { font-size: clamp(55px, 8.2vw, 73px); }
+  .opening__hero .hero__lead { font-size: clamp(20px, 2.8vw, 24px); }
+  .opening__hero .hero__tagline { font-size: clamp(26px, 3.9vw, 34px); }
+  .opening__photo { width: min(100%, 60vw, 46svh); }
+  .is-scrubbing .preview__phone { width: min(100%, 320px, calc((100svh - 295px) * .45)); }
+}
+</style>
+</head>
+<body>
+
+<div class="nav-glass" aria-hidden="true"></div>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="brand-mark"><img src="assets/img/perdrobe-logo-transparent.png" width="1536" height="1024" alt="PerDrobe"></span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#preview">Inside PerDrobe</a></div>
+      <div class="nav__item"><a class="nav__link" href="#documents">Documents</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="#team">Team</a></div>
+    </nav>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="opening" data-opening>
+    <div class="opening__stage">
+      <section class="hero hero--split opening__hero" aria-labelledby="hero-h">
+        <div class="wrap"><div class="hero-text grid hero__grid">
+          <div class="hero__text span-5">
+            <div class="hero__heading">
+              <h1 id="hero-h">PerDrobe</h1>
+              <p class="hero__tagline">Your everyday style companion.</p>
+            </div>
+            <div class="hero__details">
+              <p class="hero__lead">Discover new ways to wear what you already own. PerDrobe brings your wardrobe, personal style and everyday plans together to help you decide what to wear.</p>
+            </div>
+          </div>
+          <figure class="opening__photo span-6 start-7">
+            <div class="opening__shot">
+              <picture>
+                <source media="(min-width: 880px)" srcset="assets/img/hero-phone-graphite.webp" width="1241" height="1268">
+                <img src="assets/img/hero-phone-graphite-760.webp" alt="A hand holding a graphite phone with the PerDrobe app icon on its screen" width="760" height="777" fetchpriority="high">
+              </picture>
+              <picture class="opening__screen-art" aria-hidden="true">
+                <source media="(min-width: 880px)" srcset="assets/img/hero-phone.jpeg" width="2048" height="2084">
+                <img src="assets/img/hero-phone-1400.jpeg" alt="" width="1400" height="1425">
+              </picture>
+            </div>
+          </figure>
+        </div></div>
+      </section>
+
+      <div class="opening__anchor" id="preview" tabindex="-1" aria-label="Inside PerDrobe"></div>
+      <section class="opening__preview" aria-labelledby="preview-h">
+        <div class="wrap">
+          <!-- Each item supplies the title, description, and original screenshot for one stop. -->
+          <ol class="app-features" role="list">
+            <li class="app-row grid">
+              <div class="preview__copy span-5">
+                <div class="section-head"><h2 id="preview-h">Inside PerDrobe</h2></div>
+                <div class="app-cap">
+                  <h3>Welcome to PerDrobe</h3>
+                  <p>Your personal wardrobe starts here. Create a space for your clothes, your favorite outfits and your own sense of style.</p>
+                  <small>Currently in development.</small>
+                </div>
+              </div>
+              <figure class="app-shot preview__phone span-6 start-7">
+                <div class="preview__device">
+                  <img class="welcome-screen" src="assets/img/app-welcome.png" alt="PerDrobe welcome screen with options to create an account or sign in" width="780" height="1688" decoding="async" data-source="client" data-subject="PerDrobe welcome screen">
+                </div>
+              </figure>
+            </li>
+            <li class="app-row grid">
+              <div class="preview__copy span-5 app-cap">
+                <h3>Discover</h3>
+                <p>Explore outfits shared by others, save the looks you love and recreate them with pieces from your own wardrobe.</p>
+              </div>
+              <figure class="app-shot preview__phone span-6 start-7">
+                <div class="preview__device">
+                  <img src="assets/img/app-discover.png" alt="Keşfet feed featuring the outfit Şehirde bir akşam by Deniz Acar" width="741" height="1604" decoding="async" data-source="client" data-subject="PerDrobe discovery feed">
+                </div>
+              </figure>
+            </li>
+            <li class="app-row grid">
+              <div class="preview__copy span-5 app-cap">
+                <h3>Your wardrobe</h3>
+                <p>Keep your clothes in one place. Add photos, organize pieces by category and rediscover the items you already own.</p>
+              </div>
+              <figure class="app-shot preview__phone span-6 start-7">
+                <div class="preview__device">
+                  <img src="assets/img/app-wardrobe.png" alt="Gardırop showing six items and filters for browsing clothes by category" width="780" height="1688" loading="lazy" decoding="async" data-source="client" data-subject="PerDrobe wardrobe screen">
+                </div>
+              </figure>
+            </li>
+            <li class="app-row grid">
+              <div class="preview__copy span-5 app-cap">
+                <h3>AI stylist</h3>
+                <p>Tell your stylist where you’re going, what you feel like wearing or which piece you want to start with. Get outfit ideas built around your wardrobe.</p>
+              </div>
+              <figure class="app-shot preview__phone span-6 start-7">
+                <div class="preview__device">
+                  <img src="assets/img/app-stylist.png" alt="AI Stylist with outfit prompts, wardrobe items and a chat input" width="780" height="1688" loading="lazy" decoding="async" data-source="client" data-subject="PerDrobe AI chat screen">
+                </div>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="section" id="documents" style="--h: 1; --hm: 2" aria-labelledby="documents-h">
+    <div class="wrap">
+      <div class="docs__carousel" data-documents-carousel>
+        <div class="section-head section-head--split docs__head">
+          <div>
+            <h2 id="documents-h">Project documents</h2>
+            <p>Follow PerDrobe’s development from the initial proposal to the latest design and technical reports.</p>
+          </div>
+          <div class="docs__controls" hidden>
+            <button class="docs__step" type="button" data-doc-step="-1" aria-label="Previous document" aria-controls="document-cards"><span aria-hidden="true">←</span></button>
+            <p class="docs__status" aria-live="polite" aria-atomic="true"></p>
+            <button class="docs__step" type="button" data-doc-step="1" aria-label="Next document" aria-controls="document-cards"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <ul class="docs__list" id="document-cards" role="list">
+          <li data-file-type="pdf">
+            <a class="docs__card" href="PerDrobe_CMPE491_Project_Proposal.pdf?v=20261231">
+              <span class="docs__preview"><img src="assets/img/proposal-first-page.webp" alt="" width="761" height="1075" loading="lazy" decoding="async" draggable="false"></span>
+              <span class="docs__details">
+                <span class="docs__title">Project proposal</span>
+                <span class="docs__metadata"><span>PDF</span><time datetime="2026-10-16">16 October 2026</time></span>
+              </span>
+            </a>
+          </li>
+          <li data-file-type="pdf">
+            <a class="docs__card" href="PerDrobe_Project_Specifications.pdf?v=20261231-3">
+              <span class="docs__preview"><img src="assets/img/specifications-first-page.webp" alt="" width="761" height="1075" loading="lazy" decoding="async" draggable="false"></span>
+              <span class="docs__details">
+                <span class="docs__title">Project specifications</span>
+                <span class="docs__metadata"><span>PDF</span><time datetime="2026-10-23">23 October 2026</time></span>
+              </span>
+            </a>
+          </li>
+          <li data-file-type="pdf">
+            <a class="docs__card" href="PerDrobe_Project_Analysis_Report.pdf?v=20261231-2">
+              <span class="docs__preview"><img src="assets/img/report-title-page.png" alt="" width="761" height="1075" loading="lazy" decoding="async" draggable="false"></span>
+              <span class="docs__details">
+                <span class="docs__title">Project analysis report</span>
+                <span class="docs__metadata"><span>PDF</span><time datetime="2026-11-27">27 November 2026</time></span>
+              </span>
+            </a>
+          </li>
+          <li data-file-type="pdf">
+            <a class="docs__card" href="PerDrobe_High_Level_Design_Report.pdf?v=20261231-2">
+              <span class="docs__preview"><img src="assets/img/high-level-design-first-page.webp" alt="" width="761" height="1075" loading="lazy" decoding="async" draggable="false"></span>
+              <span class="docs__details">
+                <span class="docs__title">High-level design report</span>
+                <span class="docs__metadata"><span>PDF</span><time datetime="2026-12-31">31 December 2026</time></span>
+              </span>
+            </a>
+          </li>
+          <li data-file-type="pdf">
+            <a class="docs__card" href="PerDrobe_Backlog.pdf?v=20261231-2">
+              <span class="docs__preview"><img src="assets/img/backlog-first-page.webp" alt="" width="761" height="1075" loading="lazy" decoding="async" draggable="false"></span>
+              <span class="docs__details">
+                <span class="docs__title">Project backlog</span>
+                <span class="docs__metadata"><span>PDF</span><time datetime="2026-12-31">31 December 2026</time></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Frequently asked questions</h2>
+      <div>
+        <details>
+          <summary>What is PerDrobe?<span aria-hidden="true"></span></summary>
+          <p>PerDrobe is a digital wardrobe and personal AI stylist that helps you find new ways to wear the clothes you already own.</p>
+        </details>
+        <details>
+          <summary>How does the AI stylist work?<span aria-hidden="true"></span></summary>
+          <p>Tell PerDrobe about your plans or choose a piece you want to wear. The stylist will use your wardrobe, style preferences and local weather to suggest an outfit.</p>
+        </details>
+        <details>
+          <summary>How do I add clothes to my wardrobe?<span aria-hidden="true"></span></summary>
+          <p>Take a photo of an item or upload one from your gallery. You’ll be able to review its details and organize it in your digital wardrobe.</p>
+        </details>
+        <details>
+          <summary>Can I recreate outfits I discover on PerDrobe?<span aria-hidden="true"></span></summary>
+          <p>With Outfit Remix, you’ll be able to choose a look you like and find similar pieces in your own wardrobe to create your version of it.</p>
+        </details>
+        <details>
+          <summary>When will PerDrobe be available?<span aria-hidden="true"></span></summary>
+          <p>PerDrobe is currently being developed as a senior design project at TED University. We haven’t announced a public release date yet.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="team-h">Meet the team</h2>
+        <p>We’re three Computer Engineering students at TED University building PerDrobe as our senior design project.</p>
+      </div>
+      <div class="team-grid" role="group" aria-label="Student GitHub profiles">
+        <a class="profile student" href="https://github.com/YigitOzmut">
+          <span class="monogram" aria-hidden="true">YÖ</span>
+          <span class="team__name">Yiğit Özmut</span>
+          <span class="handle"><img src="assets/icons/demo/github.svg" alt="GitHub" width="18" height="18">@YigitOzmut</span>
+        </a>
+        <a class="profile student" href="https://github.com/Atayakturk">
+          <span class="monogram" aria-hidden="true">AA</span>
+          <span class="team__name">Atay Aktürk</span>
+          <span class="handle"><img src="assets/icons/demo/github.svg" alt="GitHub" width="18" height="18">@Atayakturk</span>
+        </a>
+        <a class="profile student" href="https://github.com/beratergun">
+          <span class="monogram" aria-hidden="true">SE</span>
+          <span class="team__name">Seyid Berat Ergün</span>
+          <span class="handle"><img src="assets/icons/demo/github.svg" alt="GitHub" width="18" height="18">@beratergun</span>
+        </a>
+      </div>
+      <h3 class="faculty-heading">Supervisor and jury</h3>
+      <div class="team-grid" role="group" aria-label="TED University profiles">
+        <a class="profile faculty" href="https://www.tedu.edu.tr/aysenur-birturk">
+          <span><span class="faculty-role">Project supervisor</span>Ayşenur Birtürk</span>
+        </a>
+        <a class="profile faculty" href="https://www.tedu.edu.tr/mehmet-evren-coskun">
+          <span><span class="faculty-role">Jury member</span>Mehmet Evren Coşkun</span>
+        </a>
+        <a class="profile faculty" href="https://www.tedu.edu.tr/eren-ulu">
+          <span><span class="faculty-role">Jury member</span>Eren Ulu</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-end" id="contact" aria-label="Project information">
+  <div class="wrap">
+    <div class="site-end__main">
+      <div>
+        <p class="site-end__wordmark">PerDrobe</p>
+        <p class="site-end__course">Department of Computer Engineering<br>TED University · CMPE 491–492</p>
+      </div>
+      <a class="site-end__project" href="https://github.com/PerDrobe">
+        <img src="assets/icons/demo/github.svg" alt="" width="22" height="22">
+        View on GitHub
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg>
+      </a>
+    </div>
+    <div class="site-end__base">
+      <span>&copy; 2026–2027 PerDrobe</span>
+      <nav class="site-end__links" aria-label="Footer">
+        <a href="#documents">Documents</a>
+        <a href="#faq">FAQ</a>
+        <a href="#team">Project team</a>
+        <a href="#top">Back to top
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 18V2m-7 7 7-7 7 7"/></svg>
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const opening = document.querySelector('[data-opening]');
+  const nav = document.querySelector('.nav');
+  const navGlass = document.querySelector('.nav-glass');
+  const stage = opening.querySelector('.opening__stage');
+  const photo = opening.querySelector('.opening__photo');
+  const hand = photo.querySelector('.opening__shot');
+  const intro = opening.querySelectorAll('.hero__heading, .hero__details');
+  const preview = opening.querySelector('.opening__preview');
+  const anchor = opening.querySelector('.opening__anchor');
+  const featureList = preview.querySelector('.app-features');
+  const pin = document.createElement('div');
+  pin.className = 'opening__pin';
+  stage.before(pin);
+  pin.append(stage);
+
+  const flow = document.createElement('ol');
+  flow.className = 'feature-flow wrap';
+  flow.setAttribute('role', 'list');
+  flow.start = 2;
+  const features = Array.from(featureList.children, (row) => ({
+    row,
+    caption: row.querySelector('.preview__copy'),
+    device: row.querySelector('.preview__device'),
+    image: row.querySelector('.preview__device img'),
+  }));
+  const [firstFeature, ...laterFeatures] = features;
+  const { device, image: firstScreen } = firstFeature;
+  const frame = device.parentElement;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-width: 880px) and (min-height: 540px)');
+
+  // Screen corners in normalized 800 × 814 photo coordinates, clockwise from the top left.
+  const photoCorners = [[467, 126], [655, 105], [531, 581], [334, 578]];
+  const origin = [495, 348];
+  const clamp = (value) => Math.max(0, Math.min(1, value));
+  const ease = (progress, start, end) => {
+    const t = clamp((progress - start) / (end - start));
+    return t * t * (3 - 2 * t);
+  };
+  const openingCopyHandoff = 0.47;
+  let geometry;
+  let previous;
+  let previousOpeningProgress;
+  let introOffset = 0;
+  let pending = 0;
+  let previousNavCover = 1;
+  let screenReady = false;
+  let visibleLayers = new Map();
+
+  // Project a rectangle onto the four screen corners with a planar CSS transform.
+  function project([[x0, y0], [x1, y1], [x2, y2], [x3, y3]], width, height) {
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+    const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    const determinant = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / determinant;
+    const h = (dx1 * dy3 - dx3 * dy1) / determinant;
+    return `matrix3d(${(x1 - x0 + g * x1) / width}, ${(y1 - y0 + g * y1) / width}, 0, ${g / width},
+      ${(x3 - x0 + h * x3) / height}, ${(y3 - y0 + h * y3) / height}, 0, ${h / height}, 0, 0, 1, 0, ${x0}, ${y0}, 0, 1)`;
+  }
+
+  function drawOpening(progress) {
+    const { width, height, centerX, centerY, scaleX, scaleY } = geometry;
+    const travel = ease(progress, 0, 0.91);
+    const straighten = ease(progress, 0.40, 0.86);
+    const angle = -Math.PI / 20 * ease(progress, 0.08, 0.66);
+    const x = (width / 2 - centerX) * travel;
+    const y = (height / 2 - centerY) * travel;
+    hand.style.transform = `translate(${x}px, ${y}px) rotate(${angle}rad)`;
+    hand.style.opacity = 1 - ease(progress, 0.43, 0.77);
+
+    const cos = Math.cos(angle), sin = Math.sin(angle);
+    const finalCorners = [[0, 0], [width, 0], [width, height], [0, height]];
+    const corners = photoCorners.map(([px, py], index) => {
+      const offsetX = (px - origin[0]) * scaleX;
+      const offsetY = (py - origin[1]) * scaleY;
+      const [endX, endY] = finalCorners[index];
+      const rotatedX = offsetX * cos - offsetY * sin;
+      const rotatedY = offsetX * sin + offsetY * cos;
+      // Blend around the moving center, so the app never flies in on a separate path.
+      return [centerX + x + rotatedX + (endX - width / 2 - rotatedX) * straighten,
+              centerY + y + rotatedY + (endY - height / 2 - rotatedY) * straighten];
+    });
+    device.style.transform = travel === 1 ? 'none' : project(corners, width, height);
+    device.style.opacity = ease(progress, 0.23, 0.47);
+    geometry.openingPhoneTop = geometry.frameTop + (travel === 1 ? 0 : Math.min(...corners.map(([, y]) => y)));
+    const moveIntro = ease(progress, 0.12, 0.55);
+    introOffset = -geometry.introTravel * moveIntro;
+    for (const [index, block] of intro.entries()) {
+      const bottom = geometry.introBottoms[index] + introOffset;
+      const introOpacity = ease(bottom, 0, geometry.glassExit);
+      block.style.transform = introOffset ? `translateY(${introOffset}px)` : '';
+      block.style.opacity = introOpacity;
+      block.style.visibility = introOpacity > 0 ? 'visible' : 'hidden';
+    }
+  }
+
+  function drawCaptions(layers, distance, openingProgress, phoneLeft, phoneTop) {
+    const { captions, pinRelease, stageHeight, glassExit, stacked, width, firstCaptionDrift } = geometry;
+    const introReveal = ease(openingProgress, openingCopyHandoff, 0.71);
+    const pinRemaining = Math.max(0, pinRelease - distance);
+    // Carry the first caption upward while the stage is pinned and match the page's speed at release.
+    const drift = firstCaptionDrift * Math.tanh(pinRemaining / firstCaptionDrift);
+
+    for (const [index, caption] of captions.entries()) {
+      const first = index === 0;
+      const y = caption.drop + (first ? drift + 18 * (1 - introReveal) : 0);
+      const top = caption.top - distance + y - (first ? pinRemaining : 0);
+      const bottom = top + caption.height;
+      // Let the full caption scroll beneath the glass before fading its last visible lines.
+      const topFade = ease(bottom, 0, glassExit);
+      const bottomFade = 1 - ease(top, stageHeight - caption.height - 24, stageHeight);
+      // Allow captions above the phone to keep moving even when it crosses their column.
+      const sideGap = index % 2 === 0 ? phoneLeft - caption.right : caption.left - phoneLeft - width;
+      const verticalGap = phoneTop - bottom;
+      const clearance = stacked ? verticalGap : Math.max(verticalGap, sideGap);
+      const phoneFade = ease(clearance, 8, caption.phoneClearance);
+      const opacity = topFade * bottomFade * phoneFade * (first ? introReveal : 1);
+      layers.set(caption.element, { opacity, y });
+    }
+  }
+
+  function drawFeatures(distance, openingProgress, scrollDistance) {
+    const { stops, headroom, release, leftShift, frameTop, frameLeft, pinRelease, openingPhoneTop } = geometry;
+    const index = stops.findLastIndex((stop) => stop <= distance);
+    const current = features[index];
+    const next = features[index + 1];
+    const span = next ? stops[index + 1] - stops[index] : 0;
+    const phase = span ? (distance - stops[index]) / span : 0;
+    const departure = span ? Math.max(0.18, Math.min(0.30, 1.8 * headroom / span)) : 0;
+    const move = ease(phase, departure, 1);
+    const lift = Math.min(headroom, span * departure * 0.6);
+    const frameOffset = span ? -lift * ease(phase, 0, departure) * (1 - move) : 0;
+
+    let phoneLeft = frameLeft;
+    let phoneTop = openingPhoneTop;
+    if (openingProgress === 1) {
+      const side = index % 2 === 0 ? move : 1 - move;
+      const x = leftShift * side;
+      // Lift along the current edge, then use the same progress for both axes in the viewport.
+      // Add the actual scroll distance back because the phone lives inside the scrolling page.
+      const t = release ? clamp((distance - stops[index]) / release) : 0;
+      const y = next
+        ? distance + frameOffset
+        : stops[index] + release * (t - t * t / 2);
+      device.style.transform = x || y ? `translate(${x}px, ${y}px)` : 'none';
+      phoneLeft += x;
+      phoneTop = frameTop + y - Math.max(0, scrollDistance - pinRelease);
+    }
+
+    const layers = new Map();
+    const addLayer = (element, opacity, y = 0) => {
+      if (opacity > 0) layers.set(element, { opacity, y });
+    };
+    drawCaptions(layers, scrollDistance, openingProgress, phoneLeft, phoneTop);
+
+    // A loaded screenshot stays underneath the incoming one so the screen never fades to black.
+    const currentImage = current.image.naturalWidth ? current.image : firstScreen;
+    const reveal = next?.image.naturalWidth ? ease(phase, 0.40, 0.63) : 0;
+    if (currentImage !== firstScreen) addLayer(currentImage, 1);
+    if (reveal > 0) addLayer(next.image, reveal);
+    const readableImage = reveal >= 0.5 ? next.image : currentImage;
+    firstScreen.setAttribute('aria-hidden', String(openingProgress < 0.42 || readableImage !== firstScreen));
+
+    for (const layer of visibleLayers.keys()) {
+      if (layers.has(layer)) continue;
+      layer.style.removeProperty('opacity');
+      layer.style.removeProperty('visibility');
+      layer.style.removeProperty('transform');
+      layer.removeAttribute('aria-hidden');
+    }
+    for (const [layer, { opacity, y }] of layers) {
+      const last = visibleLayers.get(layer);
+      if (last?.opacity !== opacity) {
+        layer.style.opacity = opacity;
+        layer.style.visibility = opacity > 0 ? 'visible' : 'hidden';
+      }
+      if (last?.y !== y) layer.style.transform = y ? `translateY(${y}px)` : '';
+      if (layer instanceof HTMLImageElement) layer.setAttribute('aria-hidden', String(layer !== readableImage));
+    }
+    visibleLayers = layers;
+  }
+
+  function draw() {
+    const navCover = reducedMotion.matches ? Number(scrollY <= 0) : 1 - ease(scrollY, 0, 96);
+    if (navCover !== previousNavCover) {
+      nav.style.setProperty('--nav-cover', navCover);
+      navGlass.toggleAttribute('data-scrolled', navCover < 1);
+      previousNavCover = navCover;
+    }
+    if (!geometry) return;
+    const { start, openingRange, phoneEnd, animationEnd } = geometry;
+    const distance = Math.max(0, Math.min(animationEnd, scrollY - start));
+    if (distance === previous) return;
+    previous = distance;
+
+    const openingProgress = clamp(distance / openingRange);
+    if (openingProgress !== previousOpeningProgress) {
+      drawOpening(openingProgress);
+      previousOpeningProgress = openingProgress;
+    }
+    const tourDistance = Math.max(0, distance - openingRange);
+    drawFeatures(Math.min(tourDistance, phoneEnd), openingProgress, distance);
+  }
+
+  function measure() {
+    if (!opening.classList.contains('is-scrubbing')) return;
+    const source = photo.getBoundingClientRect();
+    const target = frame.getBoundingClientRect();
+    const track = featureList.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    const flowTop = flow.getBoundingClientRect().top;
+    const scaleX = source.width / 800;
+    const scaleY = source.height / 814;
+    const openingRange = Math.max(1, anchor.offsetTop);
+    const navHeight = nav.getBoundingClientRect().height;
+    // Remove the current translation when remeasuring where each block leaves the viewport.
+    const introBottoms = Array.from(intro, (block) => block.getBoundingClientRect().bottom - stageRect.top - introOffset);
+    const frameTop = target.top - stageRect.top;
+    const start = opening.getBoundingClientRect().top + scrollY;
+    const pinRelease = pin.getBoundingClientRect().height - stageRect.height;
+    const stacked = matchMedia('(width < 880px)').matches;
+    const stops = [0, ...laterFeatures.map(({ row }) => stageRect.height + row.getBoundingClientRect().top - flowTop)];
+    const captions = features.map(({ row, caption }, index) => {
+      const rowRect = row.getBoundingClientRect();
+      const rect = caption.getBoundingClientRect();
+      const style = getComputedStyle(caption);
+      const top = (index === 0 ? pinRelease + rowRect.top - stageRect.top : rowRect.top + scrollY - start) + caption.offsetTop;
+      const topAtStop = top - pinRelease - stops[index];
+      const headGap = frameTop - topAtStop - rect.height;
+      const drop = stacked ? Math.min(index === 0 ? 24 : 60, Math.max(0, headGap - (index === 0 ? 52 : 42))) : 0;
+      const phoneClearance = stacked ? Math.min(index === 0 ? 32 : 42, Math.max(14, headGap - drop - 3)) : 68;
+      return {
+        element: caption, top, height: rect.height, drop, phoneClearance,
+        left: rect.left + parseFloat(style.paddingLeft), right: rect.right - parseFloat(style.paddingRight),
+      };
+    });
+    const release = Math.max(0, Math.min(80, 2 * (stageRect.bottom - target.bottom - 10)));
+    const phoneEnd = stops.at(-1) + release;
+    const first = captions[0];
+    const last = captions.at(-1);
+    const firstBottom = first.top - pinRelease + first.drop + first.height;
+    geometry = {
+      start, pinRelease, captions, stops, stacked, release, phoneEnd,
+      stageHeight: stageRect.height,
+      animationEnd: Math.max(openingRange + phoneEnd, last.top + last.drop + last.height),
+      openingRange,
+      introBottoms,
+      introTravel: Math.max(0, ...introBottoms),
+      glassExit: navHeight / 2,
+      headroom: Math.max(0, frameTop - navHeight - 10),
+      frameTop,
+      frameLeft: target.left,
+      openingPhoneTop: frameTop,
+      firstCaptionDrift: stacked ? Math.max(1, Math.min(32, frameTop - firstBottom - 32)) : Math.min(144, stageRect.height * 0.16),
+      width: target.width, height: target.height, scaleX, scaleY,
+      centerX: source.left - target.left + origin[0] * scaleX,
+      centerY: source.top - target.top + origin[1] * scaleY,
+      leftShift: track.width - 2 * (target.left - track.left) - target.width,
+    };
+    hand.style.transformOrigin = `${origin[0] * scaleX}px ${origin[1] * scaleY}px`;
+    previous = undefined;
+    previousOpeningProgress = undefined;
+    draw();
+  }
+
+  // Move the real scroll position before drawing the phone and captions in the same frame.
+  let trip = null;
+  function tick(now) {
+    pending = 0;
+    if (trip) {
+      const { from, distance, start, duration, crossesPhone } = trip;
+      const t = clamp((now - start) / duration);
+      // Mirror the slower half of the previous ease-out at both ends of the phone tour.
+      const progress = crossesPhone
+        ? (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2)
+        : t * (2 - t);
+      window.scrollTo(0, from + distance * progress);
+      if (t < 1) scheduleDraw();
+      else trip = null;
+    }
+    draw();
+  }
+
+  function scheduleDraw() {
+    if (!pending) pending = requestAnimationFrame(tick);
+  }
+
+  function interrupt() { trip = null; }
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'popstate', 'hashchange']) {
+    window.addEventListener(type, interrupt, { passive: true });
+  }
+  window.addEventListener('keydown', interrupt);
+  reducedMotion.addEventListener('change', interrupt);
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.nav a.nav__link[href^="#"], .nav a.nav__logo[href^="#"], .site-end__links a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    interrupt();
+    // Keep native fragment navigation for keyboard, assistive technology and reduced motion.
+    if (!event.detail || reducedMotion.matches) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+
+    // Sections already include header clearance. The pinned preview has its own exact stop.
+    const from = scrollY;
+    const top = from + target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop);
+    const end = Math.max(0, Math.min(top, document.documentElement.scrollHeight - innerHeight));
+    const distance = end - from;
+    if (Math.abs(distance) < 1) return;
+    const screens = Math.abs(distance) / innerHeight;
+    const crossesPhone = geometry && Math.min(from, end) < geometry.start + geometry.animationEnd;
+    // The old quadratic took 1/√2 of its duration to cover its slower half.
+    const baseDuration = Math.min(1650, 375 + 375 * Math.sqrt(screens));
+    const duration = crossesPhone ? baseDuration * Math.SQRT2 : baseDuration;
+    trip = { from, distance, start: performance.now(), duration, crossesPhone };
+    scheduleDraw();
+  });
+
+  const observer = new ResizeObserver(measure);
+  function setMotion() {
+    if (motion.matches && screenReady) {
+      pin.prepend(anchor);
+      if (laterFeatures.length) opening.append(flow);
+      for (const feature of laterFeatures) {
+        flow.append(feature.row);
+        feature.image.loading = 'eager';
+        device.append(feature.image);
+      }
+      opening.classList.add('is-scrubbing');
+      observer.observe(stage);
+      observer.observe(photo);
+      observer.observe(frame);
+      for (const { row } of laterFeatures) observer.observe(row);
+      measure();
+      if (location.hash === '#preview') anchor.scrollIntoView();
+    } else {
+      observer.disconnect();
+      cancelAnimationFrame(pending);
+      pending = 0;
+      geometry = undefined;
+      introOffset = 0;
+      opening.classList.remove('is-scrubbing');
+      preview.before(anchor);
+      for (const feature of laterFeatures) {
+        featureList.append(feature.row);
+        feature.device.append(feature.image);
+        feature.image.loading = 'lazy';
+      }
+      flow.remove();
+      for (const element of [hand, device, ...intro, ...visibleLayers.keys()]) element.removeAttribute('style');
+      for (const { image } of features) image.removeAttribute('aria-hidden');
+      visibleLayers.clear();
+      scheduleDraw();
+    }
+  }
+
+  motion.addEventListener('change', setMotion);
+  addEventListener('scroll', scheduleDraw, { passive: true });
+  reducedMotion.addEventListener('change', scheduleDraw);
+  scheduleDraw();
+  addEventListener('resize', measure);
+  document.fonts.ready.then(measure);
+  for (const { image } of laterFeatures) image.addEventListener('load', () => {
+    previous = undefined;
+    scheduleDraw();
+  });
+  firstScreen.decode().then(() => {
+    screenReady = true;
+    setMotion();
+  }).catch(() => {});
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/ui/documents-carousel.js?v=full-ring-3"></script>
+</body>
+</html>
